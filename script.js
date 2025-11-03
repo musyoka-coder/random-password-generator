@@ -9,10 +9,11 @@ function generatePassword(length, lower, upper, number, symbol) {
   if (upper) allChars += upperChars;
   if (number) allChars += numberChars;
   if (symbol) allChars += symbolChars;
-   if (!length || length < 4) {
-    alert("Please select a password length of at least 4 characters.");
-    return;
-  }
+if (!length || length < 4 || length > 15) {
+  alert("Please select a password length between 4 and 15 characters.");
+  return;
+}
+
 
   if (allChars.length === 0) return '';
 
